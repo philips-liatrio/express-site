@@ -17,13 +17,13 @@
 	// --- /admin content editor -------------------------------------------------
 	// Non-secret config. GITHUB_TOKEN is set as a Worker SECRET, never here:
 	//   npx wrangler secret put GITHUB_TOKEN
-	// Live saving stays disabled until CF_ACCESS_AUD is filled in.
+	// Live saving also needs the GITHUB_TOKEN secret.
 	// See docs/CMS-SETUP.md.
 	"vars": {
 		"GITHUB_REPO": "philips-liatrio/express-site",
 		"GIT_BRANCH": "main",
 		"ALLOWED_ORIGIN": "https://expressbaseball.redins-test.com",
 		"CF_ACCESS_TEAM_DOMAIN": "redins-philip.cloudflareaccess.com",
-		"CF_ACCESS_AUD": ""
+		"CF_ACCESS_AUD": "cd77f0e6bcc8210e90de0c044bcb02128e3569157f19cabc3ce274250bd31c22"
 	}
 }
