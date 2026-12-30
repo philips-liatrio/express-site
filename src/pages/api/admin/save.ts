@@ -10,6 +10,7 @@ import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
 import settingsCur from "../../../data/settings.json";
 import tryoutsCur from "../../../data/tryouts.json";
+import alumniCur from "../../../data/alumni.json";
 import teamsCur from "../../../data/teams.json";
 import scheduleCur from "../../../data/schedule.json";
 import homeCur from "../../../data/home.json";
@@ -86,6 +87,7 @@ export const POST: APIRoute = async ({ request }) => {
     ["src/data/settings.json", body.settings, settingsCur],
     ["src/data/tryouts.json", body.tryouts, tryoutsCur],
     ["src/data/teams.json", body.teams, teamsCur],
+    ["src/data/alumni.json", body.alumni, alumniCur],
     ["src/data/schedule.json", body.schedule, scheduleCur],
     ["src/data/home.json", body.home, homeCur],
     ["src/data/about.json", body.about, aboutCur],

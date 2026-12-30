@@ -8,6 +8,7 @@ import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
 import settings from "../../../data/settings.json";
 import tryouts from "../../../data/tryouts.json";
+import alumni from "../../../data/alumni.json";
 import teams from "../../../data/teams.json";
 import schedule from "../../../data/schedule.json";
 import home from "../../../data/home.json";
@@ -48,6 +49,7 @@ export const GET: APIRoute = () => {
       settings,
       tryouts,
       teams,
+      alumni,
       schedule,
       home,
       about,

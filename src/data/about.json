@@ -4,25 +4,5 @@
   "story": "How the Express got started is coming soon.",
   "mission": "What we want players to take from a season is coming soon.",
   "ageGroups": "The age groups we field will be listed here.",
-  "costs": "Fees and what they include will be posted here.",
-  "alumni": [
-    {
-      "name": "Tre Lyons",
-      "college": "Johnson University",
-      "details": "",
-      "photo": ""
-    },
-    {
-      "name": "Noah Lyons",
-      "college": "Milligan University",
-      "details": "",
-      "photo": ""
-    },
-    {
-      "name": "Kaylin Chesney",
-      "college": "Tennessee Wesleyan University",
-      "details": "",
-      "photo": ""
-    }
-  ]
+  "costs": "Fees and what they include will be posted here."
 }

@@ -38,8 +38,10 @@ const SECTIONS = [
       ["photo", "Photo", "photo"], ["photoAlt", "Photo description"], ["story", "Our story", "textarea"],
       ["mission", "Our mission", "textarea"], ["ageGroups", "Age groups", "textarea"], ["costs", "Season costs", "textarea"],
     ] },
+  ] },
+  { id: "alumni", label: "Alumni", cards: [
     { title: "College alumni", note: "Get each player's OK before posting their photo or details.", fields: [
-      ["alumni", "Player", "list", [["name", "Name"], ["college", "College"], ["details", "Bio", "textarea"], ["photo", "Photo", "photo"]]],
+      ["players", "Player", "list", [["name", "Name"], ["college", "College"], ["details", "Bio", "textarea"], ["photo", "Photo", "photo"]]],
     ] },
   ] },
   { id: "teams", label: "Teams", cards: [
@@ -345,6 +347,7 @@ async function save() {
         settings: state.settings,
         tryouts: state.tryouts,
         teams: state.teams,
+        alumni: state.alumni,
         schedule: state.schedule,
         home: state.home,
         about: state.about,

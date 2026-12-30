@@ -17,7 +17,7 @@ const linkClass = (href: string) =>
       <Image src={wordmark} alt={site.name} width={220} class="h-8 w-auto" />
     </a>
 
-    <ul class="hidden items-center gap-1 md:flex">
+    <ul class="hidden items-center gap-1 lg:flex">
       {site.nav.map((item) => (
         <li>
           <a href={item.href} class:list={["rounded px-3 py-2 text-sm font-bold", linkClass(item.href)]}>
@@ -32,13 +32,13 @@ const linkClass = (href: string) =>
       type="button"
       aria-expanded="false"
       aria-controls="mobile-menu"
-      class="rounded border border-navy-200 px-3 py-1.5 text-sm font-bold text-navy-800 md:hidden"
+      class="rounded border border-navy-200 px-3 py-1.5 text-sm font-bold text-navy-800 lg:hidden"
     >
       Menu
     </button>
   </nav>
 
-  <ul id="mobile-menu" class="hidden border-t border-navy-100 px-4 py-2 md:hidden">
+  <ul id="mobile-menu" class="hidden border-t border-navy-100 px-4 py-2 lg:hidden">
     {site.nav.map((item) => (
       <li>
         <a href={item.href} class:list={["block rounded px-3 py-2.5 font-bold", linkClass(item.href)]}>

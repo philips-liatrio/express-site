@@ -1,0 +1,22 @@
+{
+  "players": [
+    {
+      "name": "Tre Lyons",
+      "college": "Johnson University",
+      "details": "",
+      "photo": ""
+    },
+    {
+      "name": "Noah Lyons",
+      "college": "Milligan University",
+      "details": "",
+      "photo": ""
+    },
+    {
+      "name": "Kaylin Chesney",
+      "college": "Tennessee Wesleyan University",
+      "details": "",
+      "photo": ""
+    }
+  ]
+}

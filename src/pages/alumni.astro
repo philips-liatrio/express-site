@@ -1,0 +1,30 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import data from "../data/alumni.json";
+import { getPhoto } from "../lib/media";
+
+const alumni = data.players as { name?: string; college?: string; details?: string; photo?: string }[];
+---
+
+<Layout title="Alumni" description="Knoxville Express players who went on to play in college.">
+  <PageHeader title="Alumni" subtitle="Express players who went on to college." />
+  <section class="mx-auto max-w-6xl px-4 py-14">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {alumni.map((a) => {
+            const face = getPhoto(a.photo);
+            return (
+              <article class="overflow-hidden rounded border border-navy-100">
+                {face && <Image src={face} alt={a.name ?? ""} width={700} class="aspect-[4/5] w-full object-cover" />}
+                <div class="border-t-4 border-brand-600 p-6">
+                  <h2 class="font-display text-xl text-navy-800">{a.name}</h2>
+                  <p class="font-bold text-brand-600">{a.college}</p>
+                  {a.details && <p class="mt-2 whitespace-pre-line">{a.details}</p>}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+  </section>
+</Layout>
