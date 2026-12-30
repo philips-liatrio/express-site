@@ -1,7 +1,12 @@
 {
-  "email": "",
+  "email": "test@test.com",
   "phone": "",
   "tryoutForm": "",
   "formspreeId": "",
-  "social": { "facebook": "", "instagram": "", "twitter": "", "tiktok": "" }
+  "social": {
+    "facebook": "",
+    "instagram": "",
+    "twitter": "",
+    "tiktok": ""
+  }
 }
