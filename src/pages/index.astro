@@ -1,0 +1,68 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import home from "../data/home.json";
+import tryouts from "../data/tryouts.json";
+import logo from "../assets/logo.png";
+import { getPhoto } from "../lib/media";
+
+const heroPhoto = getPhoto(home.hero.photo);
+const sponsors = home.sponsors as { name: string; url?: string }[];
+---
+
+<Layout>
+  <section class="relative isolate overflow-hidden border-b-8 border-silver bg-navy-800">
+    {heroPhoto && (
+      <>
+        <Image src={heroPhoto} alt={home.hero.photoAlt} widths={[768, 1280, 1920]} sizes="100vw"
+          class="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <div class="absolute inset-0 -z-10 bg-navy-900/80"></div>
+      </>
+    )}
+    <div class="mx-auto flex max-w-6xl flex-col items-center gap-10 px-4 py-14 md:flex-row">
+      <Image src={logo} alt="Knoxville Express logo" width={760} class="w-full max-w-sm" />
+      <div class="text-center md:text-left">
+        <h1 class="font-display text-4xl text-white sm:text-5xl">{home.hero.headline}</h1>
+        <p class="mt-4 text-xl text-navy-100">{home.hero.intro}</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
+          <a href="/tryouts" class="rounded bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">Tryout information</a>
+          <a href="/schedule" class="rounded border-2 border-white px-6 py-3 font-bold text-white hover:bg-white/10">See the schedule</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {tryouts.nextDate && (
+    <p class="bg-brand-600 px-4 py-3 text-center font-bold text-white">
+      Next tryout: {[tryouts.nextDate, tryouts.nextTime, tryouts.location].filter(Boolean).join(" · ")}
+      <a href="/tryouts" class="ml-2 underline">Details</a>
+    </p>
+  )}
+
+  {home.news.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 py-14">
+      <h2 class="font-display text-3xl text-navy-800">Latest</h2>
+      <div class="mt-6 grid gap-5 md:grid-cols-3">
+        {home.news.map((n) => (
+          <article class="rounded border-t-4 border-brand-600 bg-navy-50 p-6">
+            <h3 class="font-display text-lg text-navy-800">{n.title}</h3>
+            <p class="mt-2">{n.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {sponsors.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 pb-14 text-center">
+      <h2 class="font-display text-2xl text-navy-800">Our sponsors</h2>
+      <ul class="mt-6 flex flex-wrap justify-center gap-4">
+        {sponsors.map((s) => (
+          <li class="rounded border border-navy-100 px-5 py-3 font-bold">
+            {s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a> : s.name}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Layout>

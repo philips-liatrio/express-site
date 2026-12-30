@@ -1,0 +1,26 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"compatibility_date": "2026-06-30",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"name": "express-site",
+	"main": "@astrojs/cloudflare/entrypoints/server",
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS"
+	},
+	"observability": {
+		"enabled": true
+	},
+	// --- /admin content editor -------------------------------------------------
+	// Non-secret config. GITHUB_TOKEN is set as a Worker SECRET, never here:
+	//   npx wrangler secret put GITHUB_TOKEN
+	// Live saving stays disabled until the three blank values are filled in.
+	// See docs/CMS-SETUP.md.
+	"vars": {
+		"GITHUB_REPO": "philips-liatrio/express-site",
+		"GIT_BRANCH": "main",
+		"ALLOWED_ORIGIN": "",
+		"CF_ACCESS_TEAM_DOMAIN": "",
+		"CF_ACCESS_AUD": ""
+	}
+}

@@ -1,0 +1,27 @@
+---
+// Only shows the networks that have a link set in Site Settings.
+import { site } from "../config";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+
+const links = [
+  { name: "Facebook", href: site.social.facebook },
+  { name: "Instagram", href: site.social.instagram },
+  { name: "X", href: site.social.twitter },
+  { name: "TikTok", href: site.social.tiktok },
+].filter((l) => l.href);
+---
+
+{links.length > 0 && (
+  <div class={`flex flex-wrap items-center gap-2 ${className}`}>
+    {links.map((l) => (
+      <a href={l.href} target="_blank" rel="noopener noreferrer"
+        class="rounded-full bg-white/10 px-4 py-1.5 text-sm font-bold text-white hover:bg-brand-600">
+        {l.name}
+      </a>
+    ))}
+  </div>
+)}

@@ -1,0 +1,10 @@
+# Local dev secrets for `astro dev` (copy to `.dev.vars`, which is gitignored).
+#
+# Leave GITHUB_TOKEN UNSET for normal local work: with no token the /admin
+# editor runs in MOCK mode and never commits to GitHub/main.
+#
+# Only set a token here if you specifically want to test LIVE commits locally —
+# note the Origin gate (ALLOWED_ORIGIN) will block localhost in live mode, by
+# design, so the editor is meant to be exercised live only on the real domain.
+#
+# GITHUB_TOKEN=github_pat_xxx   # fine-grained PAT, single repo, Contents: R/W

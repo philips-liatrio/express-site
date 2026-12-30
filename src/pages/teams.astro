@@ -1,0 +1,48 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import data from "../data/teams.json";
+import { getPhoto } from "../lib/media";
+
+interface Team {
+  ageGroup?: string;
+  name?: string;
+  coaches?: string;
+  record?: string;
+  roster?: string;
+  photo?: string;
+  photoAlt?: string;
+}
+const teams = data.teams as Team[];
+---
+
+<Layout title="Teams" description="Knoxville Express teams, coaches and rosters.">
+  <PageHeader title="Teams" subtitle="Coaches, rosters and season records for each age group." />
+  <section class="mx-auto max-w-6xl px-4 py-14">
+    {teams.length === 0 ? (
+      <div class="rounded border-2 border-dashed border-silver p-10 text-center">
+        <h2 class="font-display text-2xl text-navy-800">Team pages are on the way</h2>
+        <p class="mt-2">Each age group will have its coaches, roster and record here.</p>
+      </div>
+    ) : (
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {teams.map((t) => {
+          const photo = getPhoto(t.photo);
+          return (
+            <article class="overflow-hidden rounded border border-navy-100">
+              {photo && <Image src={photo} alt={t.photoAlt ?? ""} width={700} class="h-52 w-full object-cover" />}
+              <div class="border-t-4 border-brand-600 p-6">
+                <p class="text-sm font-bold text-brand-600">{t.ageGroup}</p>
+                <h2 class="font-display text-xl text-navy-800">{t.name}</h2>
+                {t.coaches && <p class="mt-1 font-bold">Coaches: {t.coaches}</p>}
+                {t.record && <p>Record: {t.record}</p>}
+                {t.roster && <p class="mt-3 whitespace-pre-line text-sm">{t.roster}</p>}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    )}
+  </section>
+</Layout>

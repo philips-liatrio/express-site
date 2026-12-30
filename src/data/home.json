@@ -1,0 +1,14 @@
+{
+  "hero": {
+    "headline": "All aboard the Express",
+    "intro": "Youth travel baseball in Knoxville, Tennessee.",
+    "photo": "",
+    "photoAlt": ""
+  },
+  "news": [
+    { "title": "Tryouts", "body": "Dates and location will be posted on the Tryouts page." },
+    { "title": "Schedule", "body": "Tournament and practice times are coming soon." },
+    { "title": "Sponsors", "body": "Information about supporting the Express is coming soon." }
+  ],
+  "sponsors": []
+}

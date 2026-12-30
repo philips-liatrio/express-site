@@ -1,0 +1,48 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import data from "../data/schedule.json";
+
+type Row = Record<string, string | undefined>;
+const tables = [
+  {
+    title: "Tournaments",
+    cols: [["date", "Date"], ["name", "Event"], ["location", "Location"], ["teams", "Teams"]],
+    rows: data.tournaments as Row[],
+    empty: "The tournament schedule is coming soon.",
+  },
+  {
+    title: "Practices",
+    cols: [["day", "Day"], ["time", "Time"], ["field", "Field"], ["team", "Team"]],
+    rows: data.practices as Row[],
+    empty: "Practice times are coming soon.",
+  },
+];
+---
+
+<Layout title="Schedule" description="Knoxville Express tournament and practice schedule.">
+  <PageHeader title="Schedule" subtitle="Tournaments and practices." />
+  <section class="mx-auto max-w-6xl px-4 py-14">
+    {tables.map((t) => (
+      <>
+        <h2 class="mb-3 font-display text-2xl text-navy-800">{t.title}</h2>
+        <div class="mb-10 overflow-x-auto">
+          <table class="w-full border-collapse text-left">
+            <thead class="bg-navy-950 text-white">
+              <tr>{t.cols.map(([, label]) => <th class="px-4 py-3">{label}</th>)}</tr>
+            </thead>
+            <tbody>
+              {t.rows.length === 0 ? (
+                <tr><td colspan={t.cols.length} class="border-b border-silver px-4 py-3">{t.empty}</td></tr>
+              ) : (
+                t.rows.map((r) => (
+                  <tr class="border-b border-silver">{t.cols.map(([key]) => <td class="px-4 py-3">{r[key]}</td>)}</tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </>
+    ))}
+  </section>
+</Layout>

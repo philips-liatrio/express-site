@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Brand theme from the Express logo: navy, red, silver. */
+@theme {
+  --color-navy-50: #f1f4f9;
+  --color-navy-100: #dbe2ee;
+  --color-navy-200: #bdc9de;
+  --color-navy-700: #24427a;
+  --color-navy-800: #1c3f75;
+  --color-navy-900: #163260;
+  --color-navy-950: #0d1f3d;
+
+  --color-brand-300: #ff9ea3;
+  --color-brand-600: #d1262f;
+  --color-brand-700: #ac1b23;
+
+  --color-silver: #c5c9ce;
+
+  --font-display: "Graduate", "Rockwell", Georgia, serif;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+}

@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import tryouts from "../data/tryouts.json";
+import { site } from "../config";
+import { getPhoto } from "../lib/media";
+
+const flyer = getPhoto(tryouts.flyer);
+const howItWorks = tryouts.howItWorks as string[];
+const whatToBring = tryouts.whatToBring as string[];
+const cards = [
+  { title: "When", body: [tryouts.nextDate, tryouts.nextTime].filter(Boolean).join(" · ") || "Tryout dates are coming soon." },
+  { title: "Who", body: tryouts.ages || "Age groups are coming soon." },
+  { title: "Where", body: [tryouts.location, tryouts.locationNote].filter(Boolean).join(". ") || "The tryout location is coming soon." },
+];
+---
+
+<Layout title="Tryouts" description="Tryout dates, ages and location for Knoxville Express baseball.">
+  <PageHeader title="Tryouts" subtitle="Want to play for the Express? Start here." />
+  <section class="mx-auto max-w-6xl px-4 py-14">
+    <div class="grid gap-5 md:grid-cols-3">
+      {cards.map((c) => (
+        <article class="rounded border-t-4 border-brand-600 bg-navy-50 p-6">
+          <h2 class="font-display text-xl text-navy-800">{c.title}</h2>
+          <p class="mt-2">{c.body}</p>
+        </article>
+      ))}
+    </div>
+
+    {site.tryoutForm ? (
+      <a href={site.tryoutForm} target="_blank" rel="noopener noreferrer"
+        class="mt-8 inline-block rounded bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">Sign up</a>
+    ) : (
+      <p class="mt-8 font-bold">Sign-up is not open yet. Check back here for the dates.</p>
+    )}
+
+    {flyer && <Image src={flyer} alt={tryouts.flyerAlt} widths={[400, 800]} sizes="(min-width: 640px) 28rem, 100vw" class="mt-10 w-full max-w-md rounded" />}
+
+    {howItWorks.length > 0 && (
+      <>
+        <h2 class="mt-12 font-display text-2xl text-navy-800">How it works</h2>
+        <ol class="mt-4 list-decimal space-y-2 pl-6">{howItWorks.map((s) => <li>{s}</li>)}</ol>
+      </>
+    )}
+    {whatToBring.length > 0 && (
+      <>
+        <h2 class="mt-12 font-display text-2xl text-navy-800">What to bring</h2>
+        <ul class="mt-4 list-disc space-y-1 pl-6">{whatToBring.map((s) => <li>{s}</li>)}</ul>
+      </>
+    )}
+  </section>
+</Layout>

@@ -1,0 +1,58 @@
+---
+import { Image } from "astro:assets";
+import { site } from "../config";
+import logo from "../assets/logo.png";
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+const linkClass = (href: string) =>
+  isActive(href) ? "bg-navy-800 text-white" : "text-navy-800 hover:bg-navy-50";
+---
+
+<header class="sticky top-0 z-50 border-b-4 border-brand-600 bg-white">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-2" aria-label="Main">
+    <a href="/" class="flex items-center gap-2.5">
+      <Image src={logo} alt="" width={112} class="h-12 w-auto" />
+      <span class="font-display text-lg text-navy-800">{site.name}</span>
+    </a>
+
+    <ul class="hidden items-center gap-1 md:flex">
+      {site.nav.map((item) => (
+        <li>
+          <a href={item.href} class:list={["rounded px-3 py-2 text-sm font-bold", linkClass(item.href)]}>
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <button
+      id="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      class="rounded border border-navy-200 px-3 py-1.5 text-sm font-bold text-navy-800 md:hidden"
+    >
+      Menu
+    </button>
+  </nav>
+
+  <ul id="mobile-menu" class="hidden border-t border-navy-100 px-4 py-2 md:hidden">
+    {site.nav.map((item) => (
+      <li>
+        <a href={item.href} class:list={["block rounded px-3 py-2.5 font-bold", linkClass(item.href)]}>
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  toggle?.addEventListener("click", () => {
+    const isOpen = menu?.classList.toggle("hidden") === false;
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+</script>
