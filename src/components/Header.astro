@@ -1,7 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import { site } from "../config";
-import logo from "../assets/logo.png";
+import emblem from "../assets/emblem.png";
+import wordmark from "../assets/wordmark.png";
 
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
@@ -12,8 +13,8 @@ const linkClass = (href: string) =>
 <header class="sticky top-0 z-50 border-b-4 border-brand-600 bg-white">
   <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-2" aria-label="Main">
     <a href="/" class="flex items-center gap-2.5">
-      <Image src={logo} alt="" width={112} class="h-12 w-auto" />
-      <span class="font-display text-lg text-navy-800">{site.name}</span>
+      <Image src={emblem} alt="" width={120} class="h-12 w-auto" />
+      <Image src={wordmark} alt={site.name} width={220} class="h-8 w-auto" />
     </a>
 
     <ul class="hidden items-center gap-1 md:flex">
