@@ -10,7 +10,7 @@
    application covering `<site host>/admin` and `<site host>/api/admin`, with an
    Allow policy listing each editor's email.
 4. **Configure.** In `wrangler.jsonc`, set `ALLOWED_ORIGIN` (for example
-   `https://express-site.<you>.workers.dev`), `CF_ACCESS_TEAM_DOMAIN` and
+   `https://expressbaseball.redins-test.com`), `CF_ACCESS_TEAM_DOMAIN` and
    `CF_ACCESS_AUD` (from the Access application).
 5. **Commit token.** Create a fine-grained GitHub token limited to this one repo
    with Contents read and write, then run
