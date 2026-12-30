@@ -4,19 +4,22 @@
       "name": "Tre Lyons",
       "college": "Johnson University",
       "details": "",
-      "photo": ""
+      "photo": "",
+      "logo": "logo-johnson.png"
     },
     {
       "name": "Noah Lyons",
       "college": "Milligan University",
       "details": "",
-      "photo": ""
+      "photo": "",
+      "logo": "logo-milligan.png"
     },
     {
       "name": "Kaylin Chesney",
       "college": "Tennessee Wesleyan University",
       "details": "",
-      "photo": ""
+      "photo": "",
+      "logo": "logo-tennessee-wesleyan.png"
     }
   ]
 }
