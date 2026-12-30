@@ -41,7 +41,7 @@ const SECTIONS = [
   ] },
   { id: "alumni", label: "Alumni", cards: [
     { title: "College alumni", note: "Get each player's OK before posting their photo or details.", fields: [
-      ["players", "Player", "list", [["name", "Name"], ["college", "College"], ["details", "Bio", "textarea"], ["photo", "Photo", "photo"]]],
+      ["players", "Player", "list", [["name", "Name"], ["college", "College"], ["details", "Bio", "textarea"], ["photo", "Photo", "photo"], ["logo", "School logo", "photo"]]],
     ] },
   ] },
   { id: "teams", label: "Teams", cards: [
@@ -220,9 +220,10 @@ async function processUpload(file, maxDim = 1600, quality = 0.85) {
   canvas.width = w;
   canvas.height = h;
   canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-  const base64 = canvas.toDataURL("image/jpeg", quality).split(",")[1];
+  const png = file.type === "image/png";
+  const base64 = canvas.toDataURL(png ? "image/png" : "image/jpeg", quality).split(",")[1];
   const baseName = file.name.replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9._-]/g, "_");
-  return { base64, name: `${baseName}.jpg` };
+  return { base64, name: `${baseName}.${png ? "png" : "jpg"}` };
 }
 
 function rawUrl(name) {
@@ -308,7 +309,7 @@ function photoPicker({ current, allowNone, onChange }) {
     o.textContent = safe;
     sel.appendChild(o);
     sel.value = safe;
-    img.src = "data:image/jpeg;base64," + processed.base64;
+    img.src = "data:image/*;base64," + processed.base64;
     img.style.visibility = "visible";
     markDirty();
   });
