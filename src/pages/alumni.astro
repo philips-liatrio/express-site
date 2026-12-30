@@ -19,9 +19,11 @@ const alumni = data.players as { name?: string; college?: string; details?: stri
               <article class="overflow-hidden rounded border border-navy-100">
                 {face && <Image src={face} alt={a.name ?? ""} width={700} class="aspect-[4/5] w-full object-cover" />}
                 <div class="border-t-4 border-brand-600 p-6">
-                  {logo && <Image src={logo} alt={`${a.college} logo`} width={240} class="mb-4 h-28 w-auto object-contain" />}
                   <h2 class="font-display text-xl text-navy-800">{a.name}</h2>
-                  <p class="font-bold text-brand-600">{a.college}</p>
+                  <p class="mt-2 flex items-center gap-2 font-bold text-brand-600">
+                    {logo && <Image src={logo} alt="" width={120} class="h-10 w-10 shrink-0 object-contain" />}
+                    <span>{a.college}</span>
+                  </p>
                   {a.details && <p class="mt-2 whitespace-pre-line">{a.details}</p>}
                 </div>
               </article>
