@@ -10,7 +10,7 @@ const flyer = getPhoto(tryouts.flyer);
 const howItWorks = tryouts.howItWorks as string[];
 const whatToBring = tryouts.whatToBring as string[];
 const cards = [
-  { title: "When", body: [tryouts.nextDate, tryouts.nextTime].filter(Boolean).join(" · ") || "Tryout dates are coming soon." },
+  { title: "When", body: [tryouts.nextDate, tryouts.nextTime].filter(Boolean).join(" · ") || "A date is coming." },
   { title: "Who", body: tryouts.ages || "Age groups are coming soon." },
   { title: "Where", body: [tryouts.location, tryouts.locationNote].filter(Boolean).join(". ") || "The tryout location is coming soon." },
 ];
@@ -32,7 +32,10 @@ const cards = [
       <a href={site.tryoutForm} target="_blank" rel="noopener noreferrer"
         class="mt-8 inline-block rounded bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">Sign up</a>
     ) : (
-      <p class="mt-8 font-bold">Sign-up is not open yet. Check back here for the dates.</p>
+      <p class="mt-8 font-bold">
+        {tryouts.nextDate ? "Sign-up is not open yet." : "A tryout date is coming."}
+        {site.email && <> Questions? Email <a class="underline" href={`mailto:${site.email}?subject=Tryouts`}>{site.email}</a>.</>}
+      </p>
     )}
 
     {flyer && <Image src={flyer} alt={tryouts.flyerAlt} widths={[400, 800]} sizes="(min-width: 640px) 28rem, 100vw" class="mt-10 w-full max-w-md rounded" />}
