@@ -8,22 +8,38 @@
 		"directory": "./dist",
 		"binding": "ASSETS"
 	},
+	// Production: deployed from the main branch.
 	"routes": [
-		{ "pattern": "expressbaseball.redins-test.com", "custom_domain": true }
+		{ "pattern": "knoxvilleexpressbaseball.com", "custom_domain": true }
 	],
+	"workers_dev": false,
+	"preview_urls": false,
 	"observability": {
 		"enabled": true
 	},
 	// --- /admin content editor -------------------------------------------------
-	// Non-secret config. GITHUB_TOKEN is set as a Worker SECRET, never here:
-	//   npx wrangler secret put GITHUB_TOKEN
-	// Live saving also needs the GITHUB_TOKEN secret.
-	// See docs/CMS-SETUP.md.
+	// Non-secret config. GITHUB_TOKEN is a Worker SECRET, never stored here.
+	// Editor saves commit to GIT_BRANCH and deploy to production.
+	// Live saving needs CF_ACCESS_AUD and the secret. See docs/CMS-SETUP.md.
 	"vars": {
 		"GITHUB_REPO": "philips-liatrio/express-site",
 		"GIT_BRANCH": "main",
-		"ALLOWED_ORIGIN": "https://expressbaseball.redins-test.com",
+		"ALLOWED_ORIGIN": "https://knoxvilleexpressbaseball.com",
 		"CF_ACCESS_TEAM_DOMAIN": "redins-philip.cloudflareaccess.com",
-		"CF_ACCESS_AUD": "cd77f0e6bcc8210e90de0c044bcb02128e3569157f19cabc3ce274250bd31c22"
+		"CF_ACCESS_AUD": ""
+	},
+	"env": {
+		// Test: deployed from the test branch. No GITHUB_TOKEN is set on this
+		// Worker, so its editor runs in mock mode and never changes content.
+		"test": {
+			"name": "express-site-test",
+			"routes": [
+				{ "pattern": "expressbaseball.redins-test.com", "custom_domain": true }
+			],
+			"vars": {
+				"GITHUB_REPO": "philips-liatrio/express-site",
+				"GIT_BRANCH": "test"
+			}
+		}
 	}
 }

@@ -4,7 +4,7 @@ name: CI
 # they merge. Pushes to main are built + deployed by deploy.yml instead.
 on:
   pull_request:
-    branches: [main]
+    branches: [main, test]
 
 # Cancel an in-progress run if newer commits are pushed to the same branch/PR.
 concurrency:

@@ -1,3 +1,17 @@
+# Test and production
+
+| Site | Branch | Address |
+| --- | --- | --- |
+| Production | `main` | https://knoxvilleexpressbaseball.com |
+| Test | `test` | https://expressbaseball.redins-test.com |
+
+**Code changes:** push to `test`, check the test site, then merge a pull request
+from `test` into `main`. The merge deploys production. Merge `main` into `test`
+before starting a change, so the test site has the latest content.
+
+**Content changes:** use `/admin` on production. Saves commit to `main` and are
+live in a minute or two. The test site's editor is in mock mode.
+
 # Going live
 
 1. **Repository.** Push this project to `philips-liatrio/express-site` on `main`.
