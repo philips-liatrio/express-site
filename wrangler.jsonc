@@ -26,7 +26,7 @@
 		"GIT_BRANCH": "main",
 		"ALLOWED_ORIGIN": "https://knoxvilleexpressbaseball.com",
 		"CF_ACCESS_TEAM_DOMAIN": "redins-philip.cloudflareaccess.com",
-		"CF_ACCESS_AUD": ""
+		"CF_ACCESS_AUD": "c669e6d0374650789dc3707c6067239224b947494604bd7a95998eea5e95f553"
 	},
 	"env": {
 		// Test: deployed from the test branch. No GITHUB_TOKEN is set on this
